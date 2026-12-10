@@ -144,7 +144,8 @@ sellers, so a partner is always a real business before money is owed.
 
 **Demo accounts** are created by `bun run seed:users` against the seeded FAKE
 organisations: two suppliers, two sellers, one admin. They are fake and exist
-only in the demo database.
+only in the demo database. `seed:users` prints one password for all of them
+(currently `ZambeziDemo!2026r9`).
 
 `bun run db:test` runs against that same database, so it deletes its own
 `TEST —` rows when it finishes. If an interrupted run leaves rows behind, run
@@ -210,3 +211,5 @@ is represented. User accounts are created in Step 2 through Supabase auth.
 - No `delete` anywhere in application code.
 - Decisions and open assumptions: [DECISIONS.md](DECISIONS.md).
 - Schema rationale and approved assumptions: [SCHEMA_PROPOSAL.md](SCHEMA_PROPOSAL.md).
+- `npm run build` wipes `.next/`; restart the dev server afterwards
+  (`node_modules/.bin/next dev --hostname 127.0.0.1 --port 3000`).

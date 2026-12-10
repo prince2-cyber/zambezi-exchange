@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #061220;
+  --color-navy-900: #0a1b2d;
+  --color-navy-800: #10263c;
+  --color-navy-700: #17334d;
+  --color-navy-600: #24455f;
+  --color-emerald-700: #07714e;
+  --color-emerald-600: #0b8f63;
+  --color-emerald-500: #10a877;
+  --color-emerald-400: #34c79a;
+  --color-silver-400: #a9b8c6;
+  --color-silver-300: #c7d2dd;
+  --color-silver-200: #dde5ec;
+  --color-silver-100: #eef2f6;
+  --color-silver-50: #f7fafc;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-silver-100 font-sans text-navy-900 antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-emerald-600;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-silver-200 bg-white p-5 shadow-[0_1px_2px_rgba(6,18,32,0.06)];
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-navy-800;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-silver-300 bg-white px-3 py-2.5 text-base text-navy-900
+      placeholder:text-silver-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none;
+  }
+
+  .btn-primary {
+    @apply inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5
+      text-base font-semibold text-white transition-colors hover:bg-emerald-700
+      disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-silver-300 bg-white
+      px-3 py-2 text-sm font-medium text-navy-800 transition-colors hover:border-navy-700 hover:text-navy-950;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold tracking-wide uppercase;
+  }
+}

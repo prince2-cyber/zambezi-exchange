@@ -1,0 +1,38 @@
+{
+  "name": "zambezi-exchange",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "preflight": "node scripts/preflight.mjs",
+    "db:migrate": "node scripts/migrate.mjs",
+    "db:seed": "node scripts/migrate.mjs --seed",
+    "db:reset": "node scripts/migrate.mjs --reset --seed",
+    "db:test": "node --test",
+    "sql:bundle": "node scripts/build-sql-bundle.mjs",
+    "sql:check": "node scripts/sql-check.mjs",
+    "sql:smoke": "node scripts/smoke.mjs",
+    "seed:users": "node scripts/seed-users.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.2",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "pg": "^8.13.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "5.9"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "next": "15",
+    "react": "19",
+    "react-dom": "19"
+  }
+}

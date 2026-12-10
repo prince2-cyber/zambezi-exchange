@@ -22,7 +22,7 @@ if (!url || !serviceKey) {
   process.exit(1);
 }
 
-const PASSWORD = 'DemoPass123!';
+const PASSWORD = 'ZambeziDemo!2026r9';
 
 const ACCOUNTS = [
   {

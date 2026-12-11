@@ -98,7 +98,7 @@ export default async function RequestsPage({
             <li key={r.id} className="card">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h2 className="truncate text-base font-semibold text-navy-950">
+                  <h2 className="text-base font-semibold break-words text-navy-950">
                     {r.capacity_drop?.product?.name ?? 'Activity'}
                   </h2>
                   <p className="mt-0.5 text-sm text-navy-600">

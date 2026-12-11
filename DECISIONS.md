@@ -106,17 +106,39 @@ commission reversal, is built.
 
 ## D-018 — Email + password now, signup intent carried in auth metadata (Step 2)
 Supabase Auth email/password. Signup business details live in
-`user.raw_user_meta_data` until a session exists, because email confirmation can
-interrupt signup; `signup_create_org()` then creates the pending organisation and
-`app_user` row in one transaction. Works with confirmation on or off.
-Rules out: a server-held "pending signup" table, service-role writes during
-signup, org creation from the client.
+`user.raw_user_meta_data` until a session exists; `signup_create_org()` then
+creates the pending organisation and `app_user` row in one transaction. The
+metadata path also finishes onboarding if the account was created earlier and the
+first sign-in happens later.
+Rules out: a server-held "pending signup" table, org creation from the client.
 
-## D-019 — The service role key never enters the app
-`SUPABASE_SERVICE_ROLE_KEY` is used only by `scripts/seed-users.mjs` to create the
-FAKE demo accounts. The Next.js app reads only the public URL and anon key, so
-RLS is always in force for user requests.
-Rules out: admin API routes that bypass RLS, cookie-based superuser sessions.
+## D-019 — The service role key stays on the server
+`SUPABASE_SERVICE_ROLE_KEY` is used by `scripts/seed-users.mjs` to create the FAKE
+demo accounts, and by the account-setup server actions: signup, sign-in (confirm a
+missing email, D-026) and `/setup`. It is read in `lib/supabase/admin.ts`, which
+is only imported by server code, and never reaches the browser. Every user-facing read and
+write still runs on the anon key with RLS in force.
+Rules out: service-role queries on user pages, cookie-based superuser sessions,
+sending the key to the client.
+
+## D-026 — No email confirmation before an account works
+A new account must be usable at once. `signUpAction` creates the user through the
+Admin API with `email_confirm: true`, then signs in with the password the person
+just chose, and finishes organisation onboarding in the same request. Signup
+falls back to `auth.signUp` when no service key is set, which needs email
+confirmation off in the Supabase project.
+Mail can still be missing or a step can fail, so the account repairs itself:
+sign-in confirms an unconfirmed email and retries once; retrying signup on an
+existing email signs in with the password just typed first, and only then
+confirms the email, keeps the newer business details and continues; and `/setup`
+lets a signed-in account with no organisation add the details by hand. A wrong
+password stops the retry with no change to the account: Supabase checks the
+password before it reports an unconfirmed email, so a failed sign-in cannot
+confirm an address or change details. Sign-in never fails only because the
+organisation step failed.
+Rules out: a "check your inbox" wall between signup and first use, magic-link-only
+onboarding, support requests about missing confirmation mail. Verification of the
+organisation, which gates trading, is still manual and separate (D-012).
 
 ## D-024 — Notifications are in-app, not email (Step 7)
 There is no verified sending domain and no consent to email guests, so a request
@@ -164,10 +186,12 @@ disabled/error variants, vector icons over raster, meaningful layer names. Each
 frame is screenshotted and checked for overflow, clipping and overlap before it
 is reported. Tokens: midnight navy primary, emerald accent/success, white
 surface, silver borders/secondary text, amber warning, red error, Inter.
-Status: blocked on tooling — the connected Figma integration can read files, read
-and write variables, and export node images, but cannot create files, pages,
-frames, text or components (see the note below). No HTML is delivered in place of
-a Figma file.
+Status: partly delivered. The connected Figma integration can read files and
+export node images, but cannot create pages, frames, text or components. So the
+deliverable is a Figma development plugin (`figma/`) that the user runs once in the
+file; it creates the pages, styles, screens and Auto Layout frames inside Figma.
+Still open: styles bound to Figma variables, and components with default/pressed/
+disabled/error variants. No HTML is delivered in place of a Figma file.
 
 ## D-017 — Seed data is structurally labelled FAKE
 Every seeded row has `is_seed_demo = true` and a `FAKE —` name prefix. The UI

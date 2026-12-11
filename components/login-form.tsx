@@ -6,11 +6,12 @@ import type { AuthState } from '@/lib/actions/types';
 
 const initialState: AuthState = {};
 
-export function LoginForm() {
+export function LoginForm({ next }: { next?: string }) {
   const [state, formAction, pending] = useActionState(signInAction, initialState);
 
   return (
     <form action={formAction} className="mt-5 space-y-4">
+      {next ? <input type="hidden" name="next" value={next} /> : null}
       <div>
         <label className="label" htmlFor="email">
           Email
@@ -23,6 +24,7 @@ export function LoginForm() {
           required
           className="input"
           placeholder="you@business.co.zw"
+          autoFocus
         />
       </div>
 

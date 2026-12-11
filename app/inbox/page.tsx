@@ -5,6 +5,7 @@ import { SetupNotice } from '@/components/setup-notice';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/env';
 import { getViewer } from '@/lib/viewer';
+import { percent } from '@/lib/format';
 import { acceptRequestAction, declineRequestAction } from '@/lib/actions/bookings';
 
 export const metadata: Metadata = { title: 'Requests to confirm' };
@@ -111,7 +112,7 @@ export default async function InboxPage({
               <li key={r.id} className="card">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <h2 className="truncate text-base font-semibold text-navy-950">
+                    <h2 className="text-base font-semibold break-words text-navy-950">
                       {drop?.product?.name ?? 'Activity'}
                     </h2>
                     <p className="mt-0.5 text-sm text-navy-600">
@@ -151,7 +152,7 @@ export default async function InboxPage({
                   <div>
                     <dt className="text-xs text-navy-600">Commission</dt>
                     <dd className="font-medium text-navy-950">
-                      {Number(drop?.commission_pct ?? 0).toFixed(2)}% · ${commission.toFixed(2)}
+                      {percent(drop?.commission_pct ?? 0)} · ${commission.toFixed(2)}
                     </dd>
                   </div>
                   <div>

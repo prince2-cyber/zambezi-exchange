@@ -31,16 +31,21 @@ export default async function DashboardPage() {
 
     return (
       <div className="card">
-        <h1 className="text-lg font-semibold text-navy-950">Organisation setup is incomplete</h1>
+        <h1 className="text-lg font-semibold text-navy-950">Finish setting up</h1>
         <p className="mt-2 text-sm leading-relaxed text-navy-600">
-          You are signed in as {user.email}, but your organisation was not created. Sign out and
-          create the account again, or ask an administrator to check the record.
+          You are signed in as {user.email}, but this account has no organisation yet. Add the
+          business details to finish.
         </p>
-        <form action="/auth/signout" method="post" className="mt-4">
-          <button type="submit" className="btn-secondary">
-            Sign out
-          </button>
-        </form>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Link href="/setup" className="btn-primary">
+            Add organisation details
+          </Link>
+          <form action="/auth/signout" method="post">
+            <button type="submit" className="btn-secondary">
+              Sign out
+            </button>
+          </form>
+        </div>
       </div>
     );
   }

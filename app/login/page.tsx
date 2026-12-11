@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { AuthShell } from '@/components/auth-shell';
 import { LoginForm } from '@/components/login-form';
+import { DemoLoginHint } from '@/components/demo-login-hint';
 
 export const metadata: Metadata = { title: 'Sign in' };
 
@@ -13,9 +14,9 @@ const ERRORS: Record<string, string> = {
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; message?: string }>;
+  searchParams: Promise<{ error?: string; message?: string; next?: string }>;
 }) {
-  const { error, message } = await searchParams;
+  const { error, message, next } = await searchParams;
   const notice = error ? (ERRORS[error] ?? null) : null;
 
   return (
@@ -30,11 +31,11 @@ export default async function LoginPage({
       ) : null}
       {message === 'check-email' ? (
         <p role="status" className="mt-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
-          Confirm your email address, then sign in.
+          Your account is ready. Sign in with your email and password.
         </p>
       ) : null}
 
-      <LoginForm />
+      <LoginForm next={next && next.startsWith('/') && !next.startsWith('//') ? next : undefined} />
 
       <p className="mt-5 text-sm text-navy-600">
         No account yet?{' '}
@@ -42,6 +43,8 @@ export default async function LoginPage({
           Create an organisation account
         </Link>
       </p>
+
+      <DemoLoginHint />
     </AuthShell>
   );
 }

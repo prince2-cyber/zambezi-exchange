@@ -6,6 +6,7 @@ import { StatusChip } from '@/components/status-chip';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/env';
 import { getViewer } from '@/lib/viewer';
+import { percent } from '@/lib/format';
 
 export const metadata: Metadata = { title: 'Bookings' };
 export const dynamic = 'force-dynamic';
@@ -106,7 +107,7 @@ export default async function BookingsPage() {
               <li key={b.id} className="card">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <h2 className="truncate text-base font-semibold text-navy-950">
+                    <h2 className="text-base font-semibold break-words text-navy-950">
                       {b.product?.name ?? 'Activity'}
                     </h2>
                     <p className="mt-0.5 text-sm text-navy-600">
@@ -129,7 +130,7 @@ export default async function BookingsPage() {
                   <div>
                     <dt className="text-xs text-navy-600">Commission</dt>
                     <dd className="font-medium text-navy-950">
-                      {entry ? `${money(entry.commission_amount_usd)} (${Number(entry.commission_pct).toFixed(2)}%)` : '—'}
+                      {entry ? `${money(entry.commission_amount_usd)} (${percent(entry.commission_pct)})` : '—'}
                     </dd>
                   </div>
                   <div>

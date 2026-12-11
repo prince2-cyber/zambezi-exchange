@@ -6,6 +6,7 @@ import { RequestForm } from '@/components/request-form';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/env';
 import { getViewer } from '@/lib/viewer';
+import { percent } from '@/lib/format';
 
 export const metadata: Metadata = { title: 'Request seats' };
 export const dynamic = 'force-dynamic';
@@ -112,7 +113,7 @@ export default async function MarketDropPage({
               <div>
                 <dt className="text-xs text-navy-600">Commission</dt>
                 <dd className="font-medium text-navy-950">
-                  {Number(drop.commission_pct).toFixed(2)}%
+                  {percent(drop.commission_pct)}
                 </dd>
               </div>
               <div>

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { SetupNotice } from '@/components/setup-notice';
 import { StatusChip } from '@/components/status-chip';
+import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/env';
 import { getViewer } from '@/lib/viewer';
 
@@ -12,7 +13,16 @@ export default async function PendingPage() {
   if (!isSupabaseConfigured()) return <SetupNotice />;
 
   const viewer = await getViewer({ provision: true });
-  if (!viewer) redirect('/login');
+
+  if (!viewer) {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) redirect('/login');
+    redirect('/setup');
+  }
 
   if (viewer.org.status === 'verified' || viewer.role === 'admin') {
     redirect('/dashboard');

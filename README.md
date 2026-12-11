@@ -119,6 +119,7 @@ WhatsApp is the working channel.
 | `/signup` | anyone | creates the auth user **and** a pending organisation |
 | `/login` | anyone | email + password |
 | `/auth/callback` | Supabase | confirmation link; finishes organisation setup |
+| `/setup` | signed in, no organisation | add the business details and finish the account |
 | `/dashboard` | signed in | organisation, role and verification status |
 | `/pending` | signed in, unverified | what happens next while waiting |
 | `/admin/verify` | admin only | verify or review organisations |
@@ -135,9 +136,29 @@ WhatsApp is the working channel.
 
 Signup details (business name, type, contact) are stored in the auth user's
 metadata and turned into an organisation by `signup_create_org()` once a session
-exists. That keeps signup working whether or not email confirmation is enabled in
-Supabase. The function is the only way to create an organisation, so a user can
+exists. The function is the only way to create an organisation, so a user can
 never attach themselves to an existing one.
+
+**No email confirmation is needed.** `signUpAction` creates the user through the
+Supabase Admin API with `email_confirm: true`, signs in with the chosen password
+and finishes onboarding in the same request, so a new account can trade as soon
+as an administrator verifies the organisation. This needs
+`SUPABASE_SERVICE_ROLE_KEY` in `.env`; it is read on the server only. Without the
+key, signup falls back to `auth.signUp` and then needs email confirmation turned
+off in the Supabase project.
+
+Two recovery paths keep an account usable when mail is missing or a step fails:
+
+- **Sign-in confirms the email.** If Supabase says the email is not confirmed,
+the server confirms it with the Admin API and retries the sign-in once. A person
+who never got the mail can still sign in with their password.
+- **Retrying signup finishes the old account.** If the email already exists, the
+server first signs in with the password just typed. Only a correct password lets
+it confirm the email, keep the newer business details and go to `/pending`. A
+wrong password changes nothing and shows "sign in instead".
+- **`/setup` is never a dead end.** A signed-in account with no organisation is
+sent to `/setup` to type the business details; `signInAction` and the dashboard
+route there instead of failing.
 
 Verification is manual by design: unverified suppliers' drops are invisible to
 sellers, so a partner is always a real business before money is owed.
@@ -210,6 +231,8 @@ is represented. User accounts are created in Step 2 through Supabase auth.
 - Tenant ids are never trusted from the client; they come from `app_user`.
 - No `delete` anywhere in application code.
 - Decisions and open assumptions: [DECISIONS.md](DECISIONS.md).
+- Design file: [figma/README.md](figma/README.md) holds the Figma builder plugin
+  and the steps to run it in the project file.
 - Schema rationale and approved assumptions: [SCHEMA_PROPOSAL.md](SCHEMA_PROPOSAL.md).
 - `npm run build` wipes `.next/`; restart the dev server afterwards
   (`node_modules/.bin/next dev --hostname 127.0.0.1 --port 3000`).

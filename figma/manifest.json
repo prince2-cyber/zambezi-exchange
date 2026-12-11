@@ -1,0 +1,10 @@
+{
+  "name": "Zambezi Exchange — Design Builder",
+  "id": "1603187346520990001",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "networkAccess": {
+    "allowedDomains": ["none"]
+  }
+}

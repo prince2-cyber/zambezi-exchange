@@ -5,6 +5,7 @@ import { SetupNotice } from '@/components/setup-notice';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/env';
 import { getViewer } from '@/lib/viewer';
+import { percent } from '@/lib/format';
 import { toggleProductAction } from '@/lib/actions/products';
 
 export const metadata: Metadata = { title: 'Products' };
@@ -52,7 +53,7 @@ export default async function ProductsPage() {
           </p>
         </div>
         {verified ? (
-          <Link href="/products/new" className="btn-primary">
+          <Link href="/products/new" className="btn-primary w-auto shrink-0 px-4">
             New product
           </Link>
         ) : null}
@@ -84,7 +85,7 @@ export default async function ProductsPage() {
             <li key={p.id} className="card">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h2 className="truncate text-base font-semibold text-navy-950">{p.name}</h2>
+                  <h2 className="text-base font-semibold break-words text-navy-950">{p.name}</h2>
                   {p.description ? (
                     <p className="mt-0.5 line-clamp-2 text-sm text-navy-600">{p.description}</p>
                   ) : null}
@@ -111,7 +112,7 @@ export default async function ProductsPage() {
                 </div>
                 <div>
                   <dt className="text-xs text-navy-600">Commission</dt>
-                  <dd className="font-medium text-navy-950">{Number(p.default_commission_pct).toFixed(2)}%</dd>
+                  <dd className="font-medium text-navy-950">{percent(p.default_commission_pct)}</dd>
                 </div>
               </dl>
 

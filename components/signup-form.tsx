@@ -12,7 +12,7 @@ export function SignupForm() {
   if (state.message) {
     return (
       <div className="mt-5 rounded-lg border border-emerald-200 bg-emerald-50 p-4">
-        <p className="text-sm font-medium text-emerald-800">Check your email</p>
+        <p className="text-sm font-medium text-emerald-800">Account created</p>
         <p className="mt-1 text-sm text-emerald-700">{state.message}</p>
       </div>
     );
@@ -49,6 +49,7 @@ export function SignupForm() {
           name="orgName"
           required
           minLength={2}
+          autoFocus
           className="input"
           placeholder="e.g. Riverside Lodge"
         />
@@ -112,6 +113,7 @@ export function SignupForm() {
           className="input"
           placeholder="At least 8 characters"
         />
+        <p className="mt-1 text-xs text-navy-600">Use at least 8 characters.</p>
       </div>
 
       {state.error ? (
@@ -125,7 +127,8 @@ export function SignupForm() {
       </button>
 
       <p className="text-xs leading-relaxed text-navy-600">
-        New organisations are reviewed by an administrator before they can trade. We store your
+        You can sign in straight away — no email confirmation link to wait for. New
+        organisations are reviewed by an administrator before they can trade. We store your
         business details and the guest details of bookings you make — nothing else.{' '}
         <a href="/privacy" className="underline decoration-silver-400 underline-offset-2">
           Privacy notice

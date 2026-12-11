@@ -5,6 +5,7 @@ import { SetupNotice } from '@/components/setup-notice';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/env';
 import { getViewer } from '@/lib/viewer';
+import { percent } from '@/lib/format';
 import { setCommissionStatusAction } from '@/lib/actions/statements';
 
 export const metadata: Metadata = { title: 'Commission statement' };
@@ -168,7 +169,7 @@ export default async function StatementsPage({
                       <div>
                         <dt className="text-xs text-navy-600">Commission</dt>
                         <dd className="font-medium text-navy-950">
-                          {money(r.commission_amount_usd)} ({Number(r.commission_pct).toFixed(2)}%)
+                          {money(r.commission_amount_usd)} ({percent(r.commission_pct)})
                         </dd>
                       </div>
                       <div>
